@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Каталог 2 — предметы для определения</title>
+<meta name="robots" content="noindex">
+<style>
+:root{--bg:#f5f2ec;--card:#fffdf9;--ink:#2a2a28;--mut:#6d6a63;--line:#e2dccf;--acc:#56654a;--acc2:#3f4c36;--warn:#f4ead0;--warni:#7a5b1f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.wrap{max-width:600px;margin:0 auto;padding:0 14px}
+header{padding:28px 0 6px}
+h1{font:600 clamp(24px,6vw,34px)/1.15 Georgia,"Times New Roman",serif;margin:0 0 10px}
+.instr{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0 6px;font-size:15px}
+.instr ol{margin:6px 0 0;padding-left:20px}
+.instr li{margin:3px 0}
+.sect{font:600 20px/1.3 Georgia,serif;margin:26px 0 10px;color:var(--acc2)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:0 0 20px}
+.ph{position:relative;display:block;width:100%;border:0;padding:0;background:#e9e4d8;cursor:zoom-in}
+.ph img{width:100%;height:auto;display:block}
+.num{position:absolute;left:12px;top:12px;background:rgba(255,253,249,.94);border-radius:7px;padding:3px 10px;font-size:15px;font-weight:700}
+.more{position:absolute;right:12px;top:12px;background:rgba(42,42,40,.72);color:#fff;border-radius:6px;padding:2px 8px;font-size:12px}
+.thumbs{display:flex;gap:8px;padding:8px 12px 0}
+.thumbs button{border:2px solid transparent;border-radius:8px;padding:0;background:none;width:64px;height:64px;overflow:hidden;cursor:pointer}
+.thumbs button.on{border-color:var(--acc)}
+.thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+.body{padding:12px 14px 16px}
+.ttl{font:600 19px/1.3 Georgia,serif;margin:0 0 8px}
+.known{margin:0 0 10px;font-size:15px}
+.known p{margin:2px 0}
+.known b{font-weight:600}
+.why{background:var(--warn);color:var(--warni);border-radius:8px;padding:8px 10px;font-size:14px;margin:0 0 12px}
+.form{border-top:1px solid var(--line);padding-top:12px}
+.form h3{font:600 16px/1.3 -apple-system,Arial,sans-serif;margin:0 0 8px;color:var(--acc2)}
+label{display:block;font-size:14px;color:var(--mut);margin:10px 0 4px}
+input[type=text],textarea{width:100%;font:16px/1.4 -apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);border:1px solid #cfc7b6;background:#fff;border-radius:9px;padding:11px 12px;-webkit-appearance:none}
+textarea{min-height:84px;resize:vertical}
+input:focus,textarea:focus{outline:2px solid #9aa98a;border-color:var(--acc)}
+.saved{font-size:13px;color:var(--mut);margin-top:8px;min-height:18px}
+.actions{margin:26px 0 40px;display:flex;flex-direction:column;gap:10px}
+.btn{display:block;width:100%;border:0;border-radius:10px;padding:14px 16px;font:600 16px -apple-system,Arial,sans-serif;cursor:pointer;background:var(--acc);color:#fff}
+.btn.alt{background:var(--card);color:var(--acc2);border:1px solid var(--acc)}
+.msg{text-align:center;font-size:14px;color:var(--acc2);min-height:20px}
+.foot{color:var(--mut);font-size:13px;margin:0 0 30px;text-align:center}
+.lb{position:fixed;inset:0;background:rgba(20,20,18,.94);display:none;z-index:20;flex-direction:column}
+.lb.on{display:flex}
+.lbimg{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:10px}
+.lbimg img{max-width:100%;max-height:100%;object-fit:contain}
+.lbcap{color:#eee;padding:8px 14px 16px;text-align:center;font-size:15px}
+.lbb{position:absolute;top:8px;right:12px;color:#fff;font-size:36px;background:none;border:0;line-height:1;cursor:pointer}
+.nav{position:absolute;top:50%;transform:translateY(-50%);color:#fff;background:rgba(255,255,255,.14);border:0;font-size:30px;width:44px;height:64px;border-radius:8px}
+.nav.l{left:6px}.nav.r{right:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>Каталог 2 — предметы для определения</h1>
+<div class="instr">
+<b>Уважаемый эксперт!</b>
+<ol>
+<li>Ниже — предметы военной формы, у которых не удалось точно определить страну, род войск, звание или период. Номер каждого лота тот же, что в основном каталоге.</li>
+<li>Под фото указано, что уже известно и что именно вызывает сомнение. Нажмите на фото, чтобы увеличить его.</li>
+<li>Впишите своё определение в поля под карточкой. Заполнять все поля не обязательно.</li>
+<li>Введённое сохраняется в этом браузере автоматически. Внизу страницы есть кнопки «Скопировать ответы» и «Скачать ответы». Пришлите полученный текст.</li>
+</ol>
+</div>
+</header>
+<main id="list"></main>
+<div class="actions">
+<button class="btn" id="copyBtn">Скопировать ответы</button>
+<button class="btn alt" id="dlBtn">Скачать ответы (.txt)</button>
+<div class="msg" id="msg"></div>
+<p class="foot">Ответы хранятся только в браузере этого устройства.</p>
+</div>
+</div>
+<div class="lb" id="lb" role="dialog" aria-modal="true">
+ <button class="lbb" id="lbx" aria-label="Закрыть">×</button>
+ <button class="nav l" id="lbp" aria-label="Назад">‹</button>
+ <button class="nav r" id="lbn" aria-label="Вперёд">›</button>
+ <div class="lbimg"><img id="lbi" alt=""></div>
+ <div class="lbcap" id="lbc"></div>
+</div>
+<script>
+const LOTS = [{"n": 1, "kind": "uniform", "title": "Китель двубортный тёмно-синий, нашивка E. Olivares", "imgs": ["IMG_5778"], "known": [["Страна", "Перу"], ["Период", "конец XX — начало XXI в."], ["Звание и род войск", "предположительно вице-адмирал, ВМФ Перу"], ["Состояние", "хорошее, лёгкие складки"]], "why": "Звание: «предположительно вице-адмирал». Влад называл контр-адмирала, по полосам на рукаве (1 широкая + 2 узких) скорее вице-адмирал. Страна и род войск определены."}, {"n": 16, "kind": "uniform", "title": "Китель тёмно-синий, открытый ворот", "imgs": ["IMG_5821"], "known": [["Страна", "Вьетнам или Китай (предположительно)"], ["Период", "конец XX — начало XXI в."], ["Звание и род войск", "офицер, предположительно ВМФ"], ["Состояние", "хорошее"]], "why": "Страна: Вьетнам или Китай, не уверен. Род войск: скорее ВМФ. Звание: 2 звезды, примерно старший лейтенант / капитан-лейтенант, зависит от страны."}, {"n": 17, "kind": "uniform", "title": "Китель тёмно-синий, закрытый ворот", "imgs": ["IMG_5826"], "known": [["Страна", "Вьетнам или Китай (предположительно)"], ["Период", "конец XX — начало XXI в."], ["Звание и род войск", "офицер, предположительно ВМФ"], ["Состояние", "хорошее"]], "why": "Страна: Вьетнам или Китай, не уверен. Род войск: скорее ВМФ. Звание: 2 звезды, примерно старший лейтенант / капитан-лейтенант."}, {"n": 28, "kind": "uniform", "title": "Куртка woodland с нашивками", "imgs": ["IMG_5785"], "known": [["Страна", "Таиланд (предположительно)"], ["Период", "конец XX — начало XXI в."], ["Звание и род войск", "сержантский состав, сухопутные войска"], ["Состояние", "хорошее"]], "why": "Страна: нашивка выглядит тайской, но страна не на 100%. Фото тёмное, нашивки читаются плохо."}, {"n": 39, "kind": "uniform", "title": "Китель оливковый с крыльями и планками", "imgs": ["IMG_5832"], "known": [["Страна", "Индонезия (предположительно)"], ["Период", "конец XX — начало XXI в."], ["Звание и род войск", "офицер, предположительно авиация"], ["Состояние", "хорошее"]], "why": "Страна: скорее Индонезия, не уверен (имя и страна по фото спорные). Звание: 3 лычки, примерно капитан. Род войск: возможно авиация или ВДВ."}, {"n": 45, "kind": "uniform", "title": "Гимнастёрка оливковая с красным кантом", "imgs": ["IMG_5777"], "known": [["Страна", "СССР (предположительно)"], ["Период", "стиль 1943–1950-е, возможно позже или копия"], ["Звание и род войск", "офицер, сухопутные войска"], ["Состояние", "бывшая в употреблении, мятая, есть пятна и потёртости"]], "why": "Страна: скорее СССР, не уверен, не копия ли. Период: стиль 1943–1950-е, возможно позже. Звание: 2–3 звезды на погонах, примерно младший/средний офицер."}, {"n": 46, "kind": "uniform", "title": "Гимнастёрка тёмная с малиновыми петлицами", "imgs": ["IMG_5787"], "known": [["Страна", "СССР (предположительно)"], ["Период", "стиль примерно 1935–1943"], ["Звание и род войск", "звание и род войск не определены"], ["Состояние", "бывшая в употреблении, ношеная"]], "why": "Звание: на петлице тёмный знак, не читается. Род войск: малиновые петлицы — пехота или НКВД, не уверен. Период: стиль примерно 1935–1943. Страна: скорее СССР."}, {"n": 47, "kind": "uniform", "title": "Китель серый с чёрными петлицами", "imgs": ["IMG_5781"], "known": [["Страна", "Не определена"], ["Период", "середина — вторая половина XX в."], ["Звание и род войск", "не определены"], ["Состояние", "бывший в употреблении, слегка помят"]], "why": "Страна: не определена (возможно страна Варшавского договора, ГДР или СССР). Звание и род войск не определены (чёрные петлицы с золотым знаком и красным ромбом)."}, {"n": 49, "kind": "uniform", "title": "Куртка в сине-зелёном камуфляже, погоны", "imgs": ["IMG_5786"], "known": [["Страна", "Не определена"], ["Период", "конец XX — начало XXI в."], ["Звание и род войск", "не определены"], ["Состояние", "хорошее"]], "why": "Страна: не определена (возможно Вьетнам, Китай или Россия). Звание: 4 звезды в ряд на погонах, капитан или старший офицер — зависит от страны. Род войск не определён."}, {"n": 51, "kind": "uniform", "title": "Куртка woodland с крыльями и нашивками", "imgs": ["IMG_5833"], "known": [["Страна", "Не определена"], ["Период", "конец XX — начало XXI в."], ["Звание и род войск", "не определены"], ["Состояние", "хорошее"]], "why": "Страна: не определена (Таиланд, Филиппины или Индонезия). Звание: знак на воротнике мелкий, не читается. Род войск: авиация (крылья)."}, {"n": 4, "kind": "head", "title": "Фуражка белая, кокарда с солнцем и крыльями", "imgs": ["IMG_5813"], "known": [["Страна", "Перу (предположительно)"], ["Период", "конец XX — начало XXI в."], ["Звание и род войск", "флаг-офицер, предположительно ВВС Перу"], ["Состояние", "хорошее"]], "why": "Страна: скорее Перу, не уверен (может быть другая латиноамериканская страна). Род войск: возможно ВВС Перу (солнце и крылья на кокарде)."}, {"n": 19, "kind": "head", "title": "Фуражка белая с красным околышем", "imgs": ["IMG_5795"], "known": [["Страна", "Вьетнам (предположительно)"], ["Период", "вторая половина XX — начало XXI в."], ["Звание и род войск", "офицер"], ["Состояние", "хорошее"]], "why": "Страна: скорее Вьетнам, возможно Китай. Род войск: возможно полиция или армия (красный околыш)."}, {"n": 20, "kind": "head", "title": "Фуражка хаки с красным околышем", "imgs": ["IMG_5798"], "known": [["Страна", "Вьетнам (предположительно)"], ["Период", "вторая половина XX — начало XXI в."], ["Звание и род войск", "офицер"], ["Состояние", "хорошее"]], "why": "Страна: скорее Вьетнам, возможно Китай. Род войск: армия или полиция."}, {"n": 21, "kind": "head", "title": "Фуражка белая с чёрным околышем, серебряный шнур", "imgs": ["IMG_5800", "IMG_5801"], "known": [["Страна", "Вьетнам (предположительно)"], ["Период", "вторая половина XX — начало XXI в."], ["Звание и род войск", "офицер, предположительно ВМФ"], ["Состояние", "хорошее"]], "why": "Страна: скорее Вьетнам или Китай, не исключается СССР/Россия. Род войск: возможно ВМФ."}, {"n": 22, "kind": "head", "title": "Фуражка белая с чёрным околышем, золотой шнур", "imgs": ["IMG_5810"], "known": [["Страна", "Вьетнам (предположительно)"], ["Период", "вторая половина XX — начало XXI в."], ["Звание и род войск", "офицер, предположительно ВМФ"], ["Состояние", "хорошее"]], "why": "Страна: скорее Вьетнам. Род войск: возможно ВМФ или летняя форма."}, {"n": 50, "kind": "head", "title": "Кепка в сине-зелёном камуфляже", "imgs": ["IMG_5817"], "known": [["Страна", "Не определена"], ["Период", "конец XX — начало XXI в."], ["Звание и род войск", "не определены"], ["Состояние", "хорошее"]], "why": "Страна: не определена (та же группа, что лот 49). Род войск и звание не определены."}, {"n": 52, "kind": "head", "title": "Кепка полевая камуфляжная с красной звездой", "imgs": ["IMG_5816"], "known": [["Страна", "Не определена"], ["Период", "вторая половина XX — начало XXI в."], ["Звание и род войск", "не определены"], ["Состояние", "хорошее"]], "why": "Страна: не определена (Вьетнам, Китай или другое)."}, {"n": 53, "kind": "head", "title": "Фуражка белая адмиральская с орлом и якорем", "imgs": ["IMG_5794"], "known": [["Страна", "Не определена"], ["Период", "конец XX — начало XXI в."], ["Звание и род войск", "флаг-офицер, ВМФ"], ["Состояние", "хорошее"]], "why": "Страна: не определена, не типично для Перу (орёл, а не солнце); возможно Мексика или другая страна."}, {"n": 54, "kind": "head", "title": "Пилотка синяя", "imgs": ["IMG_5837", "IMG_5838"], "known": [["Страна", "Не определена"], ["Период", "вторая половина XX — начало XXI в."], ["Звание и род войск", "не определены"], ["Состояние", "хорошее"], ["Примечание", "На общем фото три пилотки: лот №54 — синяя."]], "why": "Страна: не определена. Звание: 3 знака — возможно капитан, не уверен. Род войск не определён."}, {"n": 55, "kind": "head", "title": "Пилотка серо-зелёная", "imgs": ["IMG_5837", "IMG_5838"], "known": [["Страна", "Не определена"], ["Период", "вторая половина XX — начало XXI в."], ["Звание и род войск", "не определены"], ["Состояние", "хорошее"], ["Примечание", "На общем фото три пилотки: лот №55 — серо-зелёная."]], "why": "Страна: не определена. Звание и род войск не определены."}, {"n": 56, "kind": "head", "title": "Пилотка бежевая", "imgs": ["IMG_5838"], "known": [["Страна", "Не определена"], ["Период", "вторая половина XX — начало XXI в."], ["Звание и род войск", "не определены"], ["Состояние", "хорошее"], ["Примечание", "На общем фото три пилотки: лот №56 — бежевая."]], "why": "Страна: не определена. Звание и род войск не определены."}];
+const FIELDS = [["country","Страна"],["branch","Род войск"],["rank","Звание / знаки"],["period","Период"],["comment","Комментарий"]];
+const KEY = "catalog2-expert-v1";
+let saved = {};
+try { saved = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch(e) { saved = {}; }
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const list = document.getElementById("list");
+function field(n, k, label){
+  const v = (saved[n] && saved[n][k]) || "";
+  const input = k === "comment"
+    ? `<textarea id="f_${n}_${k}" data-n="${n}" data-k="${k}" placeholder="Ваш комментарий">${esc(v)}</textarea>`
+    : `<input type="text" id="f_${n}_${k}" data-n="${n}" data-k="${k}" value="${esc(v)}">`;
+  return `<label for="f_${n}_${k}">${label}</label>${input}`;
+}
+function card(l){
+  const known = l.known.map(([k,v]) => `<p><b>${esc(k)}:</b> ${esc(v)}</p>`).join("");
+  const thumbs = l.imgs.length > 1 ? `<div class="thumbs">${l.imgs.map((im,j)=>`<button type="button" class="${j===0?"on":""}" data-n="${l.n}" data-j="${j}" aria-label="Фото ${j+1}"><img src="img/thumb/${im}.jpg" alt=""></button>`).join("")}</div>` : "";
+  return `<article class="card" id="lot-${l.n}">
+ <button class="ph" type="button" data-open="${l.n}" aria-label="Увеличить фото лота ${l.n}"><img src="img/full/${l.imgs[0]}.jpg" alt="Лот ${l.n}: ${esc(l.title)}" loading="lazy"><span class="num">Лот №&nbsp;${l.n}</span>${l.imgs.length>1?`<span class="more">${l.imgs.length} фото</span>`:""}</button>
+ ${thumbs}
+ <div class="body">
+  <h2 class="ttl">${esc(l.title)}</h2>
+  <div class="known"><p><b>Что уже известно</b></p>${known}</div>
+  <div class="why"><b>Что не определено:</b> ${esc(l.why)}</div>
+  <div class="form"><h3>Ответ эксперта</h3>${FIELDS.map(([k,lab]) => field(l.n,k,lab)).join("")}<div class="saved" id="sv_${l.n}"></div></div>
+ </div></article>`;
+}
+const uni = LOTS.filter(l => l.kind === "uniform"), head = LOTS.filter(l => l.kind === "head");
+list.innerHTML = `<h2 class="sect">Форма и мундиры (${uni.length})</h2>` + uni.map(card).join("") + `<h2 class="sect">Головные уборы (${head.length})</h2>` + head.map(card).join("");
+
+function persist(){ try { localStorage.setItem(KEY, JSON.stringify(saved)); return true; } catch(e) { return false; } }
+list.addEventListener("input", e => {
+  const t = e.target; if (!t.dataset || !t.dataset.n) return;
+  const n = t.dataset.n, k = t.dataset.k;
+  saved[n] = saved[n] || {}; saved[n][k] = t.value;
+  if (!t.value) delete saved[n][k];
+  const ok = persist();
+  document.getElementById("sv_" + n).textContent = ok ? "Сохранено в браузере" : "Не удалось сохранить в браузере";
+});
+
+// thumbnails
+const cur = {};
+list.addEventListener("click", e => {
+  const tb = e.target.closest(".thumbs button");
+  if (tb) {
+    const n = +tb.dataset.n, j = +tb.dataset.j, l = LOTS.find(x => x.n === n);
+    cur[n] = j;
+    const card = document.getElementById("lot-" + n);
+    card.querySelector(".ph img").src = "img/full/" + l.imgs[j] + ".jpg";
+    card.querySelectorAll(".thumbs button").forEach(b => b.classList.toggle("on", b === tb));
+    return;
+  }
+  const op = e.target.closest("[data-open]");
+  if (op) { const n = +op.dataset.open; openLb(n, cur[n] || 0); }
+});
+
+// lightbox
+const lb = document.getElementById("lb"); let li = 0, lj = 0;
+function showLb(){ const l = LOTS[li]; document.getElementById("lbi").src = "img/full/" + l.imgs[lj] + ".jpg"; document.getElementById("lbc").textContent = "Лот №" + l.n + ". " + l.title + (l.imgs.length > 1 ? " — фото " + (lj+1) + " из " + l.imgs.length : ""); }
+function openLb(n, j){ li = LOTS.findIndex(x => x.n === n); lj = j; lb.classList.add("on"); showLb(); }
+function step(d){ const l = LOTS[li]; lj += d; if (lj >= l.imgs.length) { li = (li + 1) % LOTS.length; lj = 0; } else if (lj < 0) { li = (li - 1 + LOTS.length) % LOTS.length; lj = LOTS[li].imgs.length - 1; } showLb(); }
+document.getElementById("lbx").onclick = () => lb.classList.remove("on");
+document.getElementById("lbn").onclick = () => step(1);
+document.getElementById("lbp").onclick = () => step(-1);
+lb.onclick = e => { if (e.target.id === "lb" || e.target.classList.contains("lbimg")) lb.classList.remove("on"); };
+document.addEventListener("keydown", e => { if (!lb.classList.contains("on")) return; if (e.key === "Escape") lb.classList.remove("on"); if (e.key === "ArrowRight") step(1); if (e.key === "ArrowLeft") step(-1); });
+
+// answers
+function collect(){
+  const lines = ["Ответы эксперта по каталогу 2", ""];
+  let any = false;
+  LOTS.forEach(l => {
+    const a = saved[l.n] || {};
+    const parts = FIELDS.filter(([k]) => (a[k] || "").trim()).map(([k,lab]) => lab + ": " + a[k].trim());
+    if (parts.length) { any = true; lines.push("Лот " + l.n + ": " + parts.join("; ")); }
+    else lines.push("Лот " + l.n + ": —");
+  });
+  return { text: lines.join("\n") + "\n", any };
+}
+const msg = document.getElementById("msg");
+document.getElementById("copyBtn").onclick = async () => {
+  const { text } = collect();
+  try { await navigator.clipboard.writeText(text); msg.textContent = "Ответы скопированы."; }
+  catch(e) {
+    const ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta); ta.select();
+    let ok = false; try { ok = document.execCommand("copy"); } catch(_) {}
+    document.body.removeChild(ta);
+    msg.textContent = ok ? "Ответы скопированы." : "Не удалось скопировать. Воспользуйтесь кнопкой «Скачать ответы».";
+  }
+};
+document.getElementById("dlBtn").onclick = () => {
+  const { text } = collect();
+  const blob = new Blob(["\ufeff" + text], { type: "text/plain;charset=utf-8" });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "ответы-эксперта-каталог2.txt";
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  msg.textContent = "Файл с ответами скачан.";
+};
+</script>
+</body>
+</html>
